@@ -1,0 +1,594 @@
+/* THE ENG TAING FORTUNE MACHINE — palette and chrome.
+   Near-black, charcoal, aged paper, dim amber, faded red, muted teal,
+   brass, and one special rare ink. */
+
+:root {
+  --bg: #121110;
+  --charcoal: #221f1c;
+  --paper: #e8ddc4;
+  --paper-ink: #2a241c;
+  --amber: #d99a2b;
+  --amber-bright: #e8b04a;
+  --red: #a5462e;
+  --teal: #4d7a72; /* decorative strokes only; too dark for text on near-black */
+  --teal-text: #7fb3a8;
+  --brass: #b08d3f;
+  --text: #d9cfbb;
+  --text-dim: #9a8f7c;
+  --rare-ink: #4a2a6b;
+  --rare-paper: #e4d9ea;
+  --display-font: "Palatino Linotype", Palatino, Georgia, "Times New Roman", serif;
+  --receipt-font: "Courier New", Courier, "Nimbus Mono PS", monospace;
+  --body-font: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background:
+    radial-gradient(ellipse 120% 70% at 50% -10%, #1c1917 0%, var(--bg) 60%),
+    var(--bg);
+  color: var(--text);
+  font-family: var(--body-font);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: background-color 1.2s ease;
+}
+
+/* Moderate dim during a rare, everything stays readable */
+body.rare-moment .site-header,
+body.rare-moment .site-footer,
+body.rare-moment .top-controls,
+body.rare-moment .context-line {
+  opacity: 0.45;
+  transition: opacity 1.2s ease;
+}
+
+.noscript {
+  padding: 2rem 1rem;
+  text-align: center;
+  color: var(--text);
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ---------- header / footer ---------- */
+
+.site-header {
+  text-align: center;
+  padding: 1.4rem 1rem 0.4rem;
+}
+
+.wordmark {
+  font-family: var(--display-font);
+  font-size: clamp(1.05rem, 3.6vw, 1.6rem);
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin: 0;
+  text-shadow: 0 1px 0 #000;
+}
+
+.subline {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.9rem;
+  margin: 0.35rem 0 0;
+}
+
+.site-footer {
+  margin-top: auto;
+  padding: 1.2rem;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+/* ---------- stage ---------- */
+
+.stage {
+  width: 100%;
+  max-width: 40rem;
+  padding: 0.6rem 0.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.context-line {
+  color: var(--teal-text);
+  font-style: italic;
+  font-size: 0.9rem;
+  text-align: center;
+  margin: 0.4rem 0;
+}
+
+.machine-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  width: 100%;
+}
+
+.cabinet-frame {
+  position: relative;
+  width: min(72vw, 330px);
+  flex-shrink: 1;
+}
+
+.cabinet {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(0 14px 22px rgba(0, 0, 0, 0.55));
+}
+
+.marquee-text {
+  font-family: var(--display-font);
+  font-size: 15px;
+  letter-spacing: 6px;
+  fill: var(--amber);
+}
+
+.slot-text {
+  font-family: var(--receipt-font);
+  font-size: 10px;
+  letter-spacing: 4px;
+  fill: var(--brass);
+}
+
+.lamp { fill: #5a4a28; }
+.lamp-b { fill: #6b5426; }
+
+.pulling .lamp { fill: var(--amber-bright); }
+
+@keyframes lampFlicker {
+  0%, 100% { fill: #5a4a28; }
+  8%, 12% { fill: var(--amber); }
+  10% { fill: #5a4a28; }
+  60% { fill: #715b2c; }
+}
+
+.lamp-a { animation: lampFlicker 11s infinite; }
+.lamp-c { animation: lampFlicker 17s 4s infinite; }
+
+.gear { transform-origin: center; transform-box: fill-box; }
+
+@keyframes gearTurnSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.pulling .gear-big { animation: gearTurnSlow 1.4s linear; }
+.pulling .gear-small { animation: gearTurnSlow 1.05s linear reverse; }
+
+@keyframes needleSwing {
+  0% { transform: rotate(0deg); }
+  35% { transform: rotate(120deg); }
+  70% { transform: rotate(-40deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.needle { transform-origin: 170px 290px; }
+.pulling .needle { animation: needleSwing 1.3s ease-in-out; }
+
+.rare-beacon {
+  fill: #33262b;
+  opacity: 0.6;
+}
+
+@keyframes rarePulse {
+  0% { fill: #33262b; opacity: 0.6; }
+  50% { fill: #b98fe0; opacity: 1; }
+  100% { fill: #33262b; opacity: 0.6; }
+}
+
+.rare-moment .rare-beacon { animation: rarePulse 3.2s ease-in-out 1; }
+
+/* ---------- lever ---------- */
+
+.lever {
+  position: relative;
+  width: 3.4rem;
+  height: 11.5rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 0 0.2rem;
+  flex-shrink: 0;
+}
+
+.lever:disabled { cursor: default; opacity: 0.55; }
+
+.lever-track {
+  position: absolute;
+  top: 0.6rem;
+  bottom: 2rem;
+  width: 0.55rem;
+  border-radius: 0.3rem;
+  background: linear-gradient(180deg, #2b2723, #191614);
+  border: 1px solid var(--brass);
+}
+
+.lever-arm {
+  position: absolute;
+  top: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: transform 0.55s cubic-bezier(0.6, 0, 0.4, 1);
+}
+
+.lever-rod {
+  width: 0.4rem;
+  height: 2.6rem;
+  background: linear-gradient(180deg, #cdb877, var(--brass));
+  border-radius: 0.2rem;
+}
+
+.lever-knob {
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #c46a50, var(--red) 60%, #70301f);
+  border: 2px solid #caa64f;
+  margin-top: -0.2rem;
+}
+
+.pulling .lever-arm { transform: translateY(4.6rem); }
+
+.lever-label {
+  font-family: var(--receipt-font);
+  text-transform: uppercase;
+  letter-spacing: 0.25em;
+  font-size: 0.7rem;
+  color: var(--brass);
+}
+
+.lever:focus-visible,
+.btn:focus-visible,
+.plaque:focus-visible {
+  outline: 3px solid var(--amber-bright);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* ---------- plaque secret ---------- */
+
+.plaque {
+  position: absolute;
+  right: 9%;
+  bottom: 6%;
+  width: 1.5rem;
+  height: 1rem;
+  background: linear-gradient(180deg, #8a6d33, #5d4a24);
+  border: 1px solid #caa64f;
+  border-radius: 2px;
+  color: #3d3118;
+  font-size: 0.5rem;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.plaque-line {
+  color: var(--text-dim);
+  font-style: italic;
+  font-size: 0.85rem;
+  text-align: center;
+  margin: 0.5rem 0 0;
+  max-width: 26rem;
+}
+
+/* ---------- indicators ---------- */
+
+.pull-indicator {
+  font-family: var(--receipt-font);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.12em;
+  margin: 0.8rem 0 0;
+}
+
+.gears-hot {
+  color: var(--amber);
+  font-style: italic;
+  text-align: center;
+  margin: 0.6rem 0 0;
+  max-width: 24rem;
+}
+
+/* ---------- ticket ---------- */
+
+.ticket-area {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 1.1rem;
+}
+
+.ticket {
+  background:
+    linear-gradient(178deg, rgba(0,0,0,0.035) 10%, rgba(0,0,0,0) 30%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.02) 0 2px, rgba(0,0,0,0) 2px 4px),
+    var(--paper);
+  color: var(--paper-ink);
+  font-family: var(--receipt-font);
+  width: min(100%, 24rem);
+  padding: 1rem 1.2rem 1.1rem;
+  border-radius: 2px;
+  box-shadow: 0 8px 18px rgba(0, 0, 0, 0.5);
+  /* torn edges */
+  clip-path: polygon(0 3px, 4% 0, 8% 3px, 12% 0, 16% 3px, 20% 0, 24% 3px, 28% 0,
+    32% 3px, 36% 0, 40% 3px, 44% 0, 48% 3px, 52% 0, 56% 3px, 60% 0, 64% 3px,
+    68% 0, 72% 3px, 76% 0, 80% 3px, 84% 0, 88% 3px, 92% 0, 96% 3px, 100% 0,
+    100% calc(100% - 3px), 96% 100%, 92% calc(100% - 3px), 88% 100%,
+    84% calc(100% - 3px), 80% 100%, 76% calc(100% - 3px), 72% 100%,
+    68% calc(100% - 3px), 64% 100%, 60% calc(100% - 3px), 56% 100%,
+    52% calc(100% - 3px), 48% 100%, 44% calc(100% - 3px), 40% 100%,
+    36% calc(100% - 3px), 32% 100%, 28% calc(100% - 3px), 24% 100%,
+    20% calc(100% - 3px), 16% 100%, 12% calc(100% - 3px), 8% 100%,
+    4% calc(100% - 3px), 0 100%);
+}
+
+@keyframes ticketOut {
+  from { transform: translateY(-0.8rem) scaleY(0.4); opacity: 0; }
+  to { transform: translateY(0) scaleY(1); opacity: 1; }
+}
+
+.ticket.printing { animation: ticketOut 0.5s ease-out; transform-origin: top center; }
+
+.ticket-header, .ticket-footer {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #6b5f4b;
+  margin: 0;
+  text-align: center;
+}
+
+.ticket-footer { margin-top: 0.7rem; }
+
+.ticket-text {
+  font-size: 1.02rem;
+  line-height: 1.55;
+  text-align: center;
+  margin: 0.8rem 0 0;
+  white-space: pre-wrap;
+}
+
+/* Rare ticket: special ink + paper + explicit label (never color alone) */
+.ticket.rare {
+  background:
+    linear-gradient(178deg, rgba(40,0,60,0.05) 10%, rgba(0,0,0,0) 30%),
+    var(--rare-paper);
+  color: var(--rare-ink);
+}
+
+.ticket.rare .ticket-header,
+.ticket.rare .ticket-footer {
+  color: #5d4380;
+}
+
+.ticket.rare .ticket-header::before {
+  content: "◉ ";
+  color: var(--brass);
+}
+
+.ticket-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 0.9rem;
+}
+
+.copy-note {
+  font-size: 0.85rem;
+  color: var(--text-dim);
+  margin: 0.5rem 0 0;
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  font-family: var(--receipt-font);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--charcoal);
+  border: 1px solid var(--brass);
+  border-radius: 3px;
+  padding: 0.55rem 0.9rem;
+  cursor: pointer;
+}
+
+.btn:hover { background: #2e2a25; }
+
+.btn-quiet {
+  border-color: #55483a;
+  color: var(--text-dim);
+}
+
+.btn-danger {
+  border-color: var(--red);
+  color: #d98a72;
+}
+
+.top-controls {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 1.3rem;
+}
+
+/* ---------- collection ---------- */
+
+.collection, .forget-confirm {
+  background: #1a1815;
+  color: var(--text);
+  border: 1px solid var(--brass);
+  border-radius: 6px;
+  padding: 1.1rem;
+  width: min(94vw, 44rem);
+  max-height: 86vh;
+  font-family: var(--body-font);
+}
+
+.collection::backdrop, .forget-confirm::backdrop {
+  background: rgba(6, 5, 4, 0.75);
+}
+
+.collection-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.collection-head h2, .forget-confirm h2 {
+  font-family: var(--display-font);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 1.1rem;
+  color: var(--paper);
+  margin: 0;
+}
+
+.collection-counts {
+  font-family: var(--receipt-font);
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  letter-spacing: 0.1em;
+}
+
+.collection-grid {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(11.5rem, 1fr));
+  gap: 0.55rem;
+}
+
+.slot {
+  border: 1px solid #3a342e;
+  border-radius: 4px;
+  padding: 0.6rem;
+  background: #201d1a;
+  min-height: 5.4rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.slot-cat {
+  font-family: var(--receipt-font);
+  font-size: 0.66rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--teal-text);
+}
+
+.slot-text-body {
+  font-size: 0.86rem;
+  line-height: 1.4;
+  color: var(--text);
+  margin: 0;
+}
+
+.slot-date {
+  font-size: 0.7rem;
+  color: var(--text-dim);
+  margin-top: auto;
+}
+
+.slot.undiscovered {
+  background: #1a1815;
+  border-style: dashed;
+}
+
+.slot.undiscovered .slot-text-body {
+  color: #93836c;
+  font-style: italic;
+}
+
+.slot.rare-slot {
+  border-color: var(--brass);
+}
+
+.slot.rare-slot.discovered-slot {
+  background: linear-gradient(160deg, #262030, #201d1a 55%);
+}
+
+.rare-seal {
+  font-family: var(--receipt-font);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  color: #caa64f;
+  border: 1px solid var(--brass);
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+  align-self: flex-start;
+}
+
+.collection-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 480px) {
+  .machine-wrap { gap: 0.25rem; }
+  .cabinet-frame { width: min(70vw, 250px); }
+  .lever { width: 2.9rem; height: 9.5rem; }
+  .pulling .lever-arm { transform: translateY(3.6rem); }
+  .collection-grid { grid-template-columns: 1fr; }
+  .stage { padding: 0.4rem 0.5rem 1.2rem; }
+}
+
+/* ---------- reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .lamp-a, .lamp-c,
+  .pulling .gear-big, .pulling .gear-small,
+  .pulling .needle,
+  .rare-moment .rare-beacon,
+  .ticket.printing {
+    animation: none;
+  }
+  .lever-arm { transition: none; }
+  .pulling .lever-arm { transform: translateY(1rem); }
+  body, body.rare-moment .site-header { transition: none; }
+}

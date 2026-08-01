@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A machine that gives useful guidance of questionable origin." />
+  <title>The Eng Taing Fortune Machine</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%23121110'/%3E%3Ccircle cx='8' cy='8' r='5' fill='none' stroke='%23d99a2b' stroke-width='1.5'/%3E%3Ccircle cx='8' cy='8' r='1.6' fill='%23d99a2b'/%3E%3C/svg%3E" />
+  <script type="module" crossorigin src="./assets/index-CuBcyJfE.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-DrxJ05Qj.css">
+</head>
+<body>
+  <noscript>
+    <p class="noscript">The machine requires JavaScript to turn its gears. Nothing else is required of you.</p>
+  </noscript>
+
+  <header class="site-header">
+    <h1 class="wordmark">The Eng Taing Fortune Machine</h1>
+    <p class="subline">A device maintained by Eng Taing.</p>
+  </header>
+
+  <main class="stage">
+    <p id="context-line" class="context-line" hidden></p>
+
+    <div class="machine-wrap">
+      <div class="cabinet-frame">
+        <!-- Decorative cabinet illustration -->
+        <svg class="cabinet" viewBox="0 0 340 440" aria-hidden="true" focusable="false">
+          <defs>
+            <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#2b2723" />
+              <stop offset="0.5" stop-color="#221f1c" />
+              <stop offset="1" stop-color="#191614" />
+            </linearGradient>
+            <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#17201e" />
+              <stop offset="1" stop-color="#101514" />
+            </linearGradient>
+          </defs>
+          <!-- feet -->
+          <rect x="30" y="424" width="40" height="14" rx="3" fill="#191614" />
+          <rect x="270" y="424" width="40" height="14" rx="3" fill="#191614" />
+          <!-- body -->
+          <rect x="16" y="60" width="308" height="370" rx="14" fill="url(#metal)" stroke="#b08d3f" stroke-width="2" />
+          <!-- marquee arch -->
+          <path d="M 32 64 Q 170 -28 308 64 L 308 96 L 32 96 Z" fill="#221f1c" stroke="#b08d3f" stroke-width="2" />
+          <text x="170" y="76" text-anchor="middle" class="marquee-text">FORTUNES</text>
+          <!-- marquee lamps -->
+          <circle class="lamp lamp-a" cx="80" cy="52" r="6" />
+          <circle class="lamp lamp-b" cx="170" cy="34" r="6" />
+          <circle class="lamp lamp-c" cx="260" cy="52" r="6" />
+          <!-- gear window -->
+          <rect x="52" y="118" width="236" height="130" rx="10" fill="url(#glass)" stroke="#3a342e" stroke-width="3" />
+          <g class="gear gear-big">
+            <circle cx="130" cy="183" r="38" fill="none" stroke="#4d7a72" stroke-width="10" stroke-dasharray="9 7" />
+            <circle cx="130" cy="183" r="16" fill="none" stroke="#4d7a72" stroke-width="5" />
+          </g>
+          <g class="gear gear-small">
+            <circle cx="212" cy="196" r="24" fill="none" stroke="#8a6d33" stroke-width="8" stroke-dasharray="7 6" />
+            <circle cx="212" cy="196" r="9" fill="none" stroke="#8a6d33" stroke-width="4" />
+          </g>
+          <circle class="rare-beacon" cx="170" cy="138" r="5" />
+          <!-- dial -->
+          <circle cx="170" cy="290" r="26" fill="#191614" stroke="#b08d3f" stroke-width="2" />
+          <line class="needle" x1="170" y1="290" x2="170" y2="270" stroke="#a5462e" stroke-width="3" stroke-linecap="round" />
+          <!-- ticket slot -->
+          <rect x="94" y="352" width="152" height="12" rx="6" fill="#0c0b0a" stroke="#b08d3f" stroke-width="2" />
+          <text x="170" y="384" text-anchor="middle" class="slot-text">TICKETS</text>
+        </svg>
+
+        <!-- The maintenance plaque: a small, harmless secret -->
+        <button id="plaque" class="plaque" type="button" aria-label="A small brass maintenance plaque">
+          <span aria-hidden="true">▭</span>
+        </button>
+      </div>
+
+      <button id="lever" class="lever" type="button" aria-label="Pull the lever">
+        <span class="lever-track" aria-hidden="true"></span>
+        <span class="lever-arm" aria-hidden="true">
+          <span class="lever-rod"></span>
+          <span class="lever-knob"></span>
+        </span>
+        <span class="lever-label">Pull</span>
+      </button>
+    </div>
+
+    <p id="plaque-line" class="plaque-line" hidden></p>
+
+    <p id="pull-indicator" class="pull-indicator" hidden></p>
+    <p id="gears-hot" class="gears-hot" hidden>The gears are hot. The machine will speak again when the date changes.</p>
+
+    <section id="ticket-area" class="ticket-area" hidden aria-label="Printed fortune">
+      <article id="ticket" class="ticket">
+        <p class="ticket-header"><span id="ticket-label">FORTUNE</span> · <span id="ticket-no"></span></p>
+        <p id="ticket-text" class="ticket-text"></p>
+        <p class="ticket-footer"><span id="ticket-category"></span></p>
+      </article>
+      <div class="ticket-actions">
+        <button id="pull-again" class="btn" type="button">Pull again</button>
+        <button id="keep" class="btn" type="button">Keep this fortune</button>
+        <button id="open-collection-2" class="btn" type="button">View collection</button>
+      </div>
+      <p id="copy-note" class="copy-note" hidden></p>
+    </section>
+
+    <div class="top-controls">
+      <button id="open-collection" class="btn btn-quiet" type="button">The Archive</button>
+      <button id="sound-toggle" class="btn btn-quiet" type="button" aria-pressed="false">Sound: off</button>
+    </div>
+  </main>
+
+  <div id="live-region" class="visually-hidden" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <p>Progress is stored only in this browser.</p>
+  </footer>
+
+  <dialog id="collection" class="collection" aria-labelledby="collection-title">
+    <div class="collection-head">
+      <h2 id="collection-title">The Archive</h2>
+      <button id="close-collection" class="btn btn-quiet" type="button">Close</button>
+    </div>
+    <p id="collection-counts" class="collection-counts"></p>
+    <ul id="collection-grid" class="collection-grid"></ul>
+    <div class="collection-foot">
+      <p>Progress is stored only in this browser.</p>
+      <button id="forget" class="btn btn-danger" type="button">Forget this machine</button>
+    </div>
+  </dialog>
+
+  <dialog id="forget-confirm" class="forget-confirm" aria-labelledby="forget-title">
+    <h2 id="forget-title">Forget this machine</h2>
+    <p>This deletes only this browser's local game data: your discovered fortunes, counts, and settings. The machine will not remember you. This cannot be undone.</p>
+    <div class="ticket-actions">
+      <button id="forget-cancel" class="btn" type="button" autofocus>Keep my collection</button>
+      <button id="forget-do" class="btn btn-danger" type="button">Forget everything</button>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,20 @@
+{
+  "name": "engtaing-fortune-machine",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "The Eng Taing Fortune Machine — a device maintained by Eng Taing.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "validate": "vitest run tests/library.test.ts"
+  },
+  "devDependencies": {
+    "happy-dom": "^20.11.1",
+    "typescript": "^5.5.4",
+    "vite": "^5.4.8",
+    "vitest": "^2.1.1"
+  }
+}
